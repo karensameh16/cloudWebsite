@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Student Activities Club</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f6f8;
+        color: #222;
+      }
+      nav {
+        background: #1f4e79;
+        padding: 14px 24px;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-right: 20px;
+        font-weight: bold;
+      }
+      main {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      h1 {
+        color: #1f4e79;
+      }
+      textarea,
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0 14px;
+        box-sizing: border-box;
+        font-size: 16px;
+      }
+      button {
+        background: #1f4e79;
+        color: white;
+        border: 0;
+        padding: 10px 24px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      #status {
+        margin-top: 16px;
+        font-weight: bold;
+      }
+      .ok {
+        color: green;
+      }
+      .err {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+      <h1>Contact Us</h1>
+      <label>Your name (optional)</label>
+      <input type="text" id="name" />
+      <label>Message</label>
+      <textarea id="message" rows="5"></textarea>
+      <button onclick="sendMessage()">Send</button>
+      <div id="status"></div>
+    </main>
+
+    <script>
+      const API_URL = ""; // فاضي لـ Flask. في Serverless هنحط رابط API Gateway
+
+      async function sendMessage() {
+        const name = document.getElementById("name").value;
+        const message = document.getElementById("message").value;
+        const status = document.getElementById("status");
+
+        // Frontend validation
+        if (message.trim() === "") {
+          status.className = "err";
+          status.textContent = "Message cannot be empty.";
+          return;
+        }
+
+        try {
+          const res = await fetch(API_URL + "/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: name, message: message }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            status.className = "ok";
+            status.textContent = "Message saved. Thank you!";
+            document.getElementById("message").value = "";
+          } else {
+            status.className = "err";
+            status.textContent = data.error || "Something went wrong.";
+          }
+        } catch (e) {
+          status.className = "err";
+          status.textContent = "Cannot reach the server.";
+        }
+      }
+    </script>
+  </body>
+</html>
