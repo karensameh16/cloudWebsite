@@ -1,4 +1,3 @@
-# cloudWebsite
 # Student Activities Club Website
 
 A small website for the Student Activities Club (CS433 Case Study 4).
