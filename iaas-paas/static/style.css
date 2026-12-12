@@ -1,0 +1,257 @@
+:root {
+  --ink: #17183b;
+  --paper: #f3f4fb;
+  --cobalt: #3d4df0;
+  --sun: #ffcb2e;
+  --ok: #14804a;
+  --bad: #c81e4a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 17px;
+}
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  line-height: 1.1;
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+header {
+  background: var(--ink);
+  color: #fff;
+}
+.bar {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+nav a {
+  text-decoration: none;
+  margin-left: 22px;
+  padding: 4px 0;
+  border-bottom: 3px solid transparent;
+  font-weight: 500;
+}
+nav a:hover,
+nav a[aria-current] {
+  border-bottom-color: var(--sun);
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero {
+  background: var(--ink);
+  color: #fff;
+  padding: 72px 0 88px;
+}
+.hero h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 800;
+  max-width: 14ch;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  max-width: 46ch;
+  font-size: 19px;
+  color: #d9dbf5;
+  margin: 24px 0 32px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--ink);
+  font:
+    700 17px "DM Sans",
+    sans-serif;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #ffd95c;
+}
+.btn.line {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  margin-left: 10px;
+  padding: 11px 24px;
+}
+.btn.line:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+section {
+  padding: 56px 0;
+}
+h2 {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 28px;
+  letter-spacing: -0.01em;
+}
+
+.ev {
+  display: flex;
+  gap: 22px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.date {
+  flex: 0 0 88px;
+  background: var(--sun);
+  color: var(--ink);
+  border-radius: 6px;
+  text-align: center;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.date b {
+  font:
+    800 38px/1 "Bricolage Grotesque",
+    sans-serif;
+}
+.date span {
+  font-weight: 700;
+  font-size: 15px;
+}
+.ev:nth-child(even) .date {
+  background: var(--cobalt);
+  color: #fff;
+}
+.ev h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.ev p {
+  margin: 0;
+  color: #44476b;
+}
+.ev > div:last-child {
+  padding: 6px 0;
+  border-bottom: 1px solid #d4d6ec;
+  flex: 1;
+}
+
+.page-title {
+  padding: 56px 0 8px;
+}
+.page-title h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.page-title p {
+  max-width: 50ch;
+  color: #44476b;
+  font-size: 19px;
+  margin: 14px 0 0;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 48px;
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  font: inherit;
+  border: 2px solid #b9bce0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--cobalt);
+  outline: none;
+}
+textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+.hint {
+  font-weight: 400;
+  color: #6a6d93;
+}
+#status {
+  margin-top: 16px;
+  font-weight: 700;
+  min-height: 1.6em;
+}
+.ok {
+  color: var(--ok);
+}
+.err {
+  color: var(--bad);
+}
+
+footer {
+  padding: 32px 0 48px;
+  color: #6a6d93;
+  font-size: 15px;
+  border-top: 1px solid #d4d6ec;
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .btn.line {
+    margin: 12px 0 0;
+  }
+  nav a {
+    margin: 0 18px 0 0;
+  }
+  .date {
+    flex-basis: 72px;
+  }
+}
